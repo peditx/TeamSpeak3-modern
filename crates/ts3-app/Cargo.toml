@@ -1,0 +1,20 @@
+[package]
+name = "ts3-app"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+rust-version = { workspace = true }
+
+[dependencies]
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+gpui = { workspace = true, default-features = false }
+ts3-ui = { path = "../ts3-ui", features = ["tsclient"] }
+ts3-core = { path = "../ts3-core", features = ["tsclient"] }
+ts3-audio = { path = "../ts3-audio" }
+
+[features]
+default = []

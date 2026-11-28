@@ -1,0 +1,27 @@
+[package]
+name = "ts3-core"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+rust-version = { workspace = true }
+
+[dependencies]
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+dashmap = { workspace = true }
+async-trait = { workspace = true }
+tsclient-rs = { version = "0.3", features = ["stream"], optional = true }
+tsproto = { version = "0.2", optional = true }
+tsclientlib = { version = "0.2", optional = true }
+
+[features]
+default = ["tsclient"]
+tsclient = ["dep:tsclient-rs"]
+fallback = ["dep:tsproto", "dep:tsclientlib"]

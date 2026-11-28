@@ -1,0 +1,23 @@
+[package]
+name = "ts3-audio"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+rust-version = { workspace = true }
+
+[dependencies]
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+cpal = { version = "0.15", optional = true, default-features = false }
+opus = { version = "0.4", optional = true }
+rubato = { version = "0.15", optional = true }
+parking_lot = { workspace = true }
+ts3-core = { path = "../ts3-core" }
+
+[features]
+default = []
+audio = ["cpal", "opus", "rubato"]

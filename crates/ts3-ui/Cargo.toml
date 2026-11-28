@@ -1,0 +1,27 @@
+[package]
+name = "ts3-ui"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+rust-version = { workspace = true }
+
+[dependencies]
+tokio = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+dashmap = { workspace = true }
+parking_lot = { workspace = true }
+gpui = { workspace = true }
+gpui-component = { workspace = true }
+ts3-core = { path = "../ts3-core" }
+ts3-audio = { path = "../ts3-audio" }
+
+[features]
+default = []
+tsclient = ["ts3-core/tsclient"]

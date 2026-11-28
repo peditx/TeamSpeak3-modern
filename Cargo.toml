@@ -1,0 +1,64 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ts3-core",
+    "crates/ts3-audio",
+    "crates/ts3-ui",
+    "crates/ts3-app",
+]
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.40", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1.0"
+thiserror = "1.0"
+
+# TeamSpeak protocol - REAL
+tsclient-rs = { version = "0.3", features = ["stream"] }
+tsproto = "0.2"
+tsclientlib = "0.2"
+
+# Audio
+cpal = { version = "0.15", default-features = false }
+opus = "0.4"
+rubato = "0.15"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# GPUI (Zed's GPU-accelerated UI framework) - stable v0.2.2 from crates.io
+# Use minimal features to avoid xattr on Linux - windows-manifest only
+gpui = { version = "0.2", default-features = false, features = ["windows-manifest"] }
+gpui-component = { version = "0.2", default-features = false }
+
+
+# Utilities
+parking_lot = "0.12"
+uuid = { version = "1.8", features = ["serde", "v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+dashmap = "6.0"
+async-trait = "0.1"
+
+[patch.crates-io]
+xattr = { git = "https://github.com/Stebalien/xattr.git", branch = "master" }
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["peditx"]
+rust-version = "1.80"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+opt-level = 3
+
+[profile.dev]
+debug = true
+
+
